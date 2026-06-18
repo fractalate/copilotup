@@ -27,9 +27,14 @@ fi
 COPILOTUP_HOME_DIR_PATH="$(realpath "$COPILOTUP_HOME_DIR")"
 PROJECT_PATH="$(realpath $1)"
 PROJECT_NAME="$(basename "$PROJECT_PATH")"
+COPILOTUP_CONTAINER_IMAGE=localhost/copilotup:latest
+
+if [ -f "$PROJECT_PATH/.copilotup" ]; then
+    . "$PROJECT_PATH/.copilotup"
+fi
 
 exec "$CONTAINER_RUNTIME" run --rm -ti \
     -v "$COPILOTUP_HOME_DIR_PATH:/root:rw" \
     -v "$PROJECT_PATH:/root/$PROJECT_NAME:rw" \
     -w "/root/$PROJECT_NAME" \
-    copilotup
+    "$COPILOTUP_CONTAINER_IMAGE"

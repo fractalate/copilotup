@@ -16,7 +16,7 @@ Make sure `copilotup` is in your path:
 export PATH="$PATH:path/to/the/checkout"
 ```
 
-Make sure you set `COPILOTUP_HOME_DIR`:
+Make sure you set `COPILOTUP_HOME_DIR` (maybe in your `.profile` or `.bashrc` file):
 
 ```bash
 mkdir -p "$HOME/.copilotup/home"
@@ -31,8 +31,24 @@ Run `copilotup` on your project to enter the `bash` prompt:
 copilotup path/to/my/project
 ```
 
-Run `copilot` to begin using GitHub Copilot CLI:
+Run `copilot` to begin using Copilot:
 
 ```bash
 copilot
+```
+
+## Customized Container
+
+You can extend this container and install additional tools relevant to your project. Here's an example `Dockerfile`:
+
+```dockerfile
+FROM localhost/copilotup:latest
+
+COPY my_script.sh /usr/local/bin/my_script.sh
+```
+
+If you tag your custom container as `myproject-copilot` you can tell `copilotup` to use the custom image by creating a `.copilotup` file in the root of your project and setting `COPILOTUP_CONTAINER_IMAGE`:
+
+```bash
+COPILOTUP_CONTAINER_IMAGE=localhost/myproject-copilot:latest
 ```
