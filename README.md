@@ -25,16 +25,18 @@ export COPILOTUP_HOME_DIR="$HOME/.copilotup/home"
 
 ## Running
 
-Run `copilotup` on your project to enter the `bash` prompt:
+Run `copilotup` on your project start using Copilot on it:
 
 ```bash
 copilotup path/to/my/project
 ```
 
-Run `copilot` to begin using Copilot:
+## Config
 
-```bash
-copilot
+I like to add the following to my custom `Dockerfile`:
+
+```dockerfile
+CMD ["copilot", "--allow-all"]
 ```
 
 ## Customized Container
